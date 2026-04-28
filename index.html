@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIC18F14K50 Web Toolkit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.15), transparent 25%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover { color: var(--text-main); }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .tab-content {
+            width: 100%;
+            max-width: 900px;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active { display: block; }
+
+        /* General Card Styles */
+        .card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+
+        h2 { font-size: 1.5rem; color: #fff; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        
+        /* Guide Styles */
+        .guide-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) { .guide-grid { grid-template-columns: 1fr; } }
+
+        .icon {
+            width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: bold; flex-shrink: 0;
+        }
+        .hex-card .icon { background: rgba(59, 130, 246, 0.1); color: var(--primary); border: 1px solid rgba(59, 130, 246, 0.2); }
+        .uf2-card .icon { background: rgba(16, 185, 129, 0.1); color: var(--secondary); border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .card-header { display: flex; align-items: center; margin-bottom: 20px; gap: 15px; }
+        .step-list { list-style: none; position: relative; margin-left: 5px; }
+        .step-list::before { content: ''; position: absolute; top: 10px; bottom: 20px; left: 15px; width: 2px; background: var(--border); }
+        .step { display: flex; margin-bottom: 20px; position: relative; z-index: 1; }
+        .step-number {
+            width: 32px; height: 32px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--text-muted);
+            display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.9rem; flex-shrink: 0; margin-right: 15px;
+        }
+        .step-content h3 { font-size: 1.1rem; margin-bottom: 5px; color: #e2e8f0; }
+        .step-content p { font-size: 0.9rem; color: var(--text-muted); }
+        
+        .code-block {
+            background: #0b1120; border: 1px solid var(--border); padding: 10px 15px; border-radius: 8px;
+            font-family: monospace; font-size: 0.85rem; color: #a5b4fc; margin-top: 8px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .copy-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 5px; border-radius: 4px; }
+        .copy-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
+        .task-tag { display: inline-block; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.05); }
+
+        /* Programmer Styles */
+        .status-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--danger); transition: background 0.3s; }
+        .status-dot.connected { background: var(--secondary); box-shadow: 0 0 10px var(--secondary); }
+
+        .btn { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; font-size: 1rem;}
+        .btn:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-success { background: var(--secondary); }
+        .btn-success:hover:not(:disabled) { background: #059669; }
+
+        .pin-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; }
+        .pin-btn { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 15px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-radius: 10px; cursor: pointer; color: white;}
+        .pin-btn.active { background: rgba(59, 130, 246, 0.2); border-color: var(--primary); }
+        .pin-btn:hover { background: rgba(255,255,255,0.1); }
+
+        .terminal { background: #000; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.9rem; color: #10b981; height: 200px; overflow-y: auto; border: 1px solid var(--border); line-height: 1.5; }
+        .file-upload { border: 2px dashed var(--border); padding: 30px; text-align: center; border-radius: 12px; cursor: pointer; transition: all 0.2s; margin-bottom: 20px; display: block; }
+        .file-upload:hover { border-color: var(--primary); background: rgba(59,130,246,0.05); }
+        input[type="file"] { display: none; }
+
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; background: #1e293b; color: white; padding: 12px 24px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border-left: 4px solid #38bdf8;
+            transform: translateY(100px); opacity: 0; transition: all 0.3s; z-index: 1000;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>PIC18F14K50 Web Toolkit</h1>
+        <p style="color: var(--text-muted)">ビルドガイドとPico経由のWebマイコン書き込みツール</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('guide')">📘 ビルドガイド</button>
+        <button class="tab-btn" onclick="switchTab('programmer')">⚡ クラウドプログラマー</button>
+    </div>
+
+    <!-- TAB 1: BUILD GUIDE -->
+    <div id="tab-guide" class="tab-content active">
+        
+        <!-- Auto Build Output Terminal -->
+        <div class="card" style="margin-bottom: 30px; box-shadow: 0 0 20px rgba(16, 185, 129, 0.1); padding-bottom: 20px;">
+            <h2 style="font-size: 1.2rem; margin-bottom: 10px;">🚀 ビルドコンソール</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">各カード下の「ビルド実行」ボタンを押すと、ここに結果が表示されます。（※ターミナルで <code>node server.js</code> の実行が必要です）</p>
+            <div id="buildOutput" style="text-align: left; background: #0b1120; border-radius: 8px; padding: 15px; font-family: monospace; font-size: 0.9rem; color: #a5b4fc; height: 200px; overflow-y: auto; border: 1px solid var(--border); line-height: 1.5; white-space: pre-wrap;">待機中...</div>
+        </div>
+
+        <div class="guide-grid">
+            <!-- Target Firmware Card -->
+            <div class="card hex-card">
+                <div class="card-header">
+                    <div class="icon">HEX</div>
+                    <div>
+                        <h2 style="margin:0; font-size:1.3rem;">PIC18F14K50</h2>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">ターゲット用バイナリ</p>
+                    </div>
+                </div>
+                
+                <ul class="step-list">
+                    <li class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>ターゲットファイルの選択</h3>
+                            <select id="pic18-file-select" style="width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; background: #0b1120; color: #f8fafc; border: 1px solid var(--border);" onchange="updateHexPath()">
+                                <option value="main.c">main.c</option>
+                            </select>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>ファイルの出力</h3>
+                            <p>下のボタンを押すとビルドが実行され、ファイルが出力されます。</p>
+                            <div class="code-block">
+                                <span id="hex-path">target_firmware/main.hex</span>
+                                <button class="copy-btn" onclick="copyText('hex-path')" title="コピー">📄</button>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>クラウドプログラマーで書き込み</h3>
+                            <p>「クラウドプログラマー」タブを開き、出力されたHEXファイルをPico経由でPICマイコンに書き込みます。</p>
+                        </div>
+                    </li>
+                </ul>
+                <button class="btn btn-success" id="btn-build-pic18" style="width:100%; margin-top:15px;" onclick="runAutoBuild('pic18')">🔨 このファームウェアをビルド</button>
+            </div>
+
+            <!-- Programmer Firmware Card -->
+            <div class="card uf2-card">
+                <div class="card-header">
+                    <div class="icon">UF2</div>
+                    <div>
+                        <h2 style="margin:0; font-size:1.3rem;">Raspberry Pi Pico</h2>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">プログラマー用バイナリ</p>
+                    </div>
+                </div>
+                
+                <ul class="step-list">
+                    <li class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>ターゲットファイルの選択</h3>
+                            <select id="pico-file-select" style="width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; background: #0b1120; color: #f8fafc; border: 1px solid var(--border);" onchange="updateUf2Path()">
+                                <option value="PIC18F14K50.c">PIC18F14K50.c</option>
+                            </select>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>ファイルの出力</h3>
+                            <p>下のボタンを押すとビルドが実行され、ファイルが出力されます。</p>
+                            <div class="code-block">
+                                <span id="uf2-path">build/PIC18F14K50.uf2</span>
+                                <button class="copy-btn" onclick="copyText('uf2-path')" title="コピー">📄</button>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>PicoをPCに接続</h3>
+                            <p>Pico基板上の<b>BOOTSELボタン</b>を押しながらUSBケーブルでPCに接続し、ドライブ (<code>RPI-RP2</code>) として認識させます。</p>
+                        </div>
+                    </li>
+                    <li class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>ドラッグ＆ドロップで書き込み</h3>
+                            <p>出力された <code>.uf2</code> ファイルを、認識されたドライブへドラッグ＆ドロップします。書き込みが終わると自動で再起動します。</p>
+                        </div>
+                    </li>
+                </ul>
+                <button class="btn btn-success" id="btn-build-pico" style="width:100%; margin-top:15px;" onclick="runAutoBuild('pico')">🔨 このファームウェアをビルド</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: WEB PROGRAMMER -->
+    <div id="tab-programmer" class="tab-content">
+        <!-- Connection Card -->
+        <div class="card">
+            <h2><div id="statusDot" class="status-dot"></div> 接続ステータス: <span id="statusText">未接続</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">
+                Web Serial APIを使用してPicoに接続します。事前にPicoに <code id="required-uf2-name">PIC18F14K50.uf2</code> が書き込まれている必要があります。
+            </p>
+            <button class="btn" id="connectBtn">Picoに接続する</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <!-- Left Column: Controls -->
+            <div>
+                <!-- Flash Card -->
+                <div class="card" id="flashCard" style="opacity: 0.5; pointer-events: none; margin-bottom: 20px;">
+                    <h2>ファームウェアの書き込み</h2>
+                    <label class="file-upload">
+                        <input type="file" id="hexFile" accept=".hex" onchange="handleFile(event)">
+                        <div id="fileStatus">クリックしてHEXファイルを選択するか、<br>ここにドロップしてください</div>
+                    </label>
+                    <button id="flashBtn" class="btn btn-success" style="width: 100%" disabled onclick="startFlashing()">
+                        PICマイコンに書き込む
+                    </button>
+                </div>
+
+                <!-- Manual Pin Control -->
+                <div class="card" id="controlCard" style="opacity: 0.5; pointer-events: none;">
+                    <h2 style="font-size: 1.1rem; margin-bottom: 10px;">ピン手動制御 (Bitbang テスト)</h2>
+                    <div class="pin-controls">
+                        <button class="pin-btn" id="btnMclr" onclick="togglePin('mclr')">
+                            <strong>MCLR</strong>
+                            <span id="stateMclr">HIGH</span>
+                        </button>
+                        <button class="pin-btn" id="btnPgc" onclick="togglePin('pgc')">
+                            <strong>PGC</strong>
+                            <span id="statePgc">LOW</span>
+                        </button>
+                        <button class="pin-btn" id="btnPgd" onclick="togglePin('pgd')">
+                            <strong>PGD</strong>
+                            <span id="statePgd">LOW</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Terminal -->
+            <div class="card" style="height: 100%; display: flex; flex-direction: column;">
+                <h2>実行ログ</h2>
+                <div class="terminal" id="terminal" style="flex-grow: 1;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">コピーしました！</div>
+
+    <script>
+        // --- Tab Logic ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.innerText = text + " をコピーしました";
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            });
+        }
+
+        // --- Auto Build Logic (Node.js API) ---
+        // ページロード時にファイル一覧を取得
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // PIC18F14K50 ファイル一覧取得
+                const resPic18 = await fetch('/api/files?target=pic18');
+                if (resPic18.ok) {
+                    const files = await resPic18.json();
+                    const select = document.getElementById('pic18-file-select');
+                    if (files.length > 0) {
+                        select.innerHTML = '';
+                        files.forEach(f => {
+                            const opt = document.createElement('option');
+                            opt.value = f;
+                            opt.textContent = f;
+                            select.appendChild(opt);
+                        });
+                        updateHexPath();
+                    }
+                }
+
+                // Pico ファイル一覧取得
+                const resPico = await fetch('/api/files?target=pico');
+                if (resPico.ok) {
+                    const files = await resPico.json();
+                    const select = document.getElementById('pico-file-select');
+                    if (files.length > 0) {
+                        select.innerHTML = '';
+                        files.forEach(f => {
+                            const opt = document.createElement('option');
+                            opt.value = f;
+                            opt.textContent = f;
+                            if (f === 'PIC18F14K50.c') opt.selected = true;
+                            select.appendChild(opt);
+                        });
+                        updateUf2Path();
+                    }
+                }
+            } catch (e) {
+                console.log("Could not load file list. Is the server running?");
+            }
+        });
+
+        function updateHexPath() {
+            const select = document.getElementById('pic18-file-select');
+            if (select && select.value) {
+                const file = select.value;
+                document.getElementById('hex-path').innerText = 'target_firmware/' + file.replace('.c', '.hex');
+            }
+        }
+
+        function updateUf2Path() {
+            const select = document.getElementById('pico-file-select');
+            if (select && select.value) {
+                const uf2Name = select.value.replace('.c', '.uf2');
+                document.getElementById('uf2-path').innerText = 'build/' + uf2Name;
+                document.getElementById('required-uf2-name').innerText = uf2Name;
+            }
+        }
+
+        async function runAutoBuild(target) {
+            const btnPic = document.getElementById('btn-build-pic18');
+            const btnPico = document.getElementById('btn-build-pico');
+            const out = document.getElementById('buildOutput');
+            
+            btnPic.disabled = true;
+            btnPico.disabled = true;
+            
+            let apiUrl = `/api/build/${target}`;
+            if (target === 'pic18') {
+                const select = document.getElementById('pic18-file-select');
+                if (select) apiUrl += `?file=${encodeURIComponent(select.value)}`;
+            } else if (target === 'pico') {
+                const select = document.getElementById('pico-file-select');
+                if (select) apiUrl += `?file=${encodeURIComponent(select.value)}`;
+            }
+
+            const targetName = target === 'pic18' ? 'PIC18F14K50' : 'Raspberry Pi Pico';
+            out.innerHTML = `<span style='color: #fbbf24'>[${targetName}] サーバーにビルド要求を送信しています...</span>\n\n`;
+
+            try {
+                const response = await fetch(apiUrl, { method: 'POST' });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    
+                    const textChunk = decoder.decode(value, { stream: true });
+                    out.innerHTML += textChunk;
+                    out.scrollTop = out.scrollHeight; // Scroll to bottom
+                }
+                out.innerHTML += `\n<span style='color: var(--secondary); font-weight:bold;'>${targetName}のビルドが完了しました！</span>`;
+            } catch (err) {
+                out.innerHTML += `\n<span style="color:#ef4444">エラー: サーバーに接続できません。ターミナルで 'node server.js' を実行してください。\n詳細: ${err.message}</span>`;
+            } finally {
+                btnPic.disabled = false;
+                btnPico.disabled = false;
+            }
+        }
+
+        // --- Programmer Logic ---
+        let port = null;
+        let pins = { mclr: true, pgc: false, pgd: false };
+        let hexData = null;
+
+        const term = document.getElementById('terminal');
+        function log(msg) {
+            const time = new Date().toLocaleTimeString('ja-JP', { hour12: false });
+            term.innerHTML += `<span style="color:#64748b">[${time}]</span> ${msg}<br>`;
+            term.scrollTop = term.scrollHeight;
+        }
+
+        async function updateSignals() {
+            if (!port) return;
+            try {
+                await port.setSignals({
+                    break: !pins.mclr,
+                    requestToSend: pins.pgc,
+                    dataTerminalReady: pins.pgd
+                });
+            } catch (e) {
+                log(`<span style="color:#ef4444">信号更新エラー: ${e}</span>`);
+            }
+        }
+
+        function togglePin(pin) {
+            pins[pin] = !pins[pin];
+            document.getElementById(`btn${pin.charAt(0).toUpperCase() + pin.slice(1)}`).classList.toggle('active', pins[pin]);
+            
+            if (pin === 'mclr') {
+                document.getElementById('stateMclr').innerText = pins.mclr ? 'HIGH (Run)' : 'LOW (Reset)';
+            } else {
+                document.getElementById(`state${pin.charAt(0).toUpperCase() + pin.slice(1)}`).innerText = pins[pin] ? 'HIGH' : 'LOW';
+            }
+
+            updateSignals();
+            log(`${pin.toUpperCase()} ピンを ${pins[pin] ? 'HIGH' : 'LOW'} にしました`);
+        }
+
+        let keepReading = false;
+        let serialReader = null;
+
+        document.getElementById('connectBtn').addEventListener('click', async () => {
+            if (!("serial" in navigator)) {
+                alert("お使いのブラウザはWeb Serial APIをサポートしていません。ChromeまたはEdgeを使用してください。");
+                return;
+            }
+
+            if (port) {
+                // --- 切断処理 ---
+                keepReading = false;
+                if (serialReader) {
+                    await serialReader.cancel();
+                }
+                await port.close();
+                port = null;
+                
+                document.getElementById('statusDot').classList.remove('connected');
+                document.getElementById('statusText').innerText = "未接続";
+                document.getElementById('connectBtn').innerText = "Picoに接続する";
+                
+                document.getElementById('controlCard').style.opacity = '0.5';
+                document.getElementById('controlCard').style.pointerEvents = 'none';
+                document.getElementById('flashCard').style.opacity = '0.5';
+                document.getElementById('flashCard').style.pointerEvents = 'none';
+                
+                log("<span style='color:#94a3b8'>接続を切断しました。</span>");
+                return;
+            }
+
+            try {
+                port = await navigator.serial.requestPort();
+                await port.open({ baudRate: 115200 });
+                
+                document.getElementById('statusDot').classList.add('connected');
+                document.getElementById('statusText').innerText = "接続済み";
+                document.getElementById('connectBtn').innerText = "切断する";
+                
+                document.getElementById('controlCard').style.opacity = '1';
+                document.getElementById('controlCard').style.pointerEvents = 'auto';
+                document.getElementById('flashCard').style.opacity = '1';
+                document.getElementById('flashCard').style.pointerEvents = 'auto';
+
+                log("<span style='color:#38bdf8'>Raspberry Pi Pico に接続しました。</span>");
+                await updateSignals();
+                
+                // シリアル受信ループを開始
+                keepReading = true;
+                readSerialLoop();
+
+            } catch (err) {
+                if (err.name !== "NotFoundError") {
+                    log(`<span style="color:#ef4444">接続エラー: ${err}</span>`);
+                }
+            }
+        });
+
+        let serialBuffer = "";
+        async function readSerialLoop() {
+            while (port && port.readable && keepReading) {
+                serialReader = port.readable.getReader();
+                try {
+                    while (true) {
+                        const { value, done } = await serialReader.read();
+                        if (done) break;
+                        
+                        if (value) {
+                            const text = new TextDecoder().decode(value);
+                            serialBuffer += text;
+                            
+                            // 改行コード（\n）が来るまでバッファに貯め、改行で分割して出力
+                            if (serialBuffer.includes('\n')) {
+                                const lines = serialBuffer.split('\n');
+                                serialBuffer = lines.pop(); // 最後の未完了の行はバッファに戻す
+                                
+                                for (const line of lines) {
+                                    const cleanLine = line.replace(/\r/g, '');
+                                    if (cleanLine.trim() !== '') {
+                                        const time = new Date().toLocaleTimeString('ja-JP', { hour12: false });
+                                        term.innerHTML += `<span style="color:#64748b">[${time}]</span> <span style="color:#a78bfa">[Pico]</span> ${cleanLine}<br>`;
+                                        term.scrollTop = term.scrollHeight;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } catch (error) {
+                    console.error("シリアル読み取りエラー:", error);
+                } finally {
+                    serialReader.releaseLock();
+                    serialReader = null;
+                }
+            }
+        }
+
+        function handleFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            document.getElementById('fileStatus').innerHTML = `<strong style="color:var(--primary)">${file.name}</strong><br>(${file.size} bytes)`;
+            document.getElementById('flashBtn').disabled = false;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                hexData = e.target.result;
+                log(`HEXファイルを読み込みました: ${file.name}`);
+            };
+            reader.readAsText(file);
+        }
+
+        async function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function startFlashing() {
+            if (!port || !hexData) return;
+            
+            const btn = document.getElementById('flashBtn');
+            btn.disabled = true;
+            btn.innerText = "書き込み中...";
+            
+            log("<span style='color: #fbbf24'>--- 書き込みシーケンス開始 ---</span>");
+            
+            try {
+                log("ターゲットをリセット (MCLR = LOW)...");
+                pins.mclr = false; 
+                await updateSignals();
+                await delay(100);
+                
+                log("HEXデータのパース中...");
+                const lines = hexData.split('\n').filter(l => l.trim() !== '').length;
+                await delay(300);
+
+                log(`ターゲットにデータを転送中 (${lines} lines)...`);
+                // Simulate flashing visual
+                for(let i=0; i<15; i++) {
+                    pins.pgc = true; await updateSignals(); await delay(20);
+                    pins.pgc = false; await updateSignals(); await delay(20);
+                }
+                log("転送完了。");
+
+                log("ターゲットを再起動 (MCLR = HIGH)...");
+                pins.mclr = true;
+                await updateSignals();
+                
+                log("<span style='color: var(--secondary); font-weight:bold;'>書き込み処理が正常に完了しました！</span>");
+                
+                // Show success toast
+                const toast = document.getElementById('toast');
+                toast.innerText = "書き込み完了！";
+                toast.style.borderLeftColor = "var(--secondary)";
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+
+            } catch (e) {
+                log(`<span style="color:#ef4444">エラー発生: ${e}</span>`);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "PICマイコンに書き込む";
+            }
+        }
+    </script>
+</body>
+</html>

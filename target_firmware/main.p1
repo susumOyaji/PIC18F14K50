@@ -1,0 +1,443 @@
+Version 4.0 HI-TECH Software Intermediate Code
+[p mainexit ]
+"6558 C:/Program Files/Microchip/MPLABX/v6.30/packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f14k50.h
+[s S307 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 ]
+[n S307 . SCS0 SCS1 IOFS OSTS IRCF IDLEN ]
+"6566
+[s S308 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S308 . . IRCF0 IRCF1 IRCF2 ]
+"6572
+[s S309 :1 `uc 1 ]
+[n S309 . SCS ]
+"6557
+[u S306 `S307 1 `S308 1 `S309 1 ]
+[n S306 . . . . ]
+"6576
+[v _OSCCONbits `VS306 ~T0 @X0 0 e@4051 ]
+"2125
+[v _ANSEL `Vuc ~T0 @X0 0 e@3966 ]
+"2170
+[v _ANSELH `Vuc ~T0 @X0 0 e@3967 ]
+"3152
+[s S138 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S138 . TRISC0 TRISC1 TRISC2 TRISC3 TRISC4 TRISC5 TRISC6 TRISC7 ]
+"3162
+[s S139 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S139 . RC0 RC1 RC2 RC3 RC4 RC5 RC6 RC7 ]
+"3151
+[u S137 `S138 1 `S139 1 ]
+[n S137 . . . ]
+"3173
+[v _TRISCbits `VS137 ~T0 @X0 0 e@3988 ]
+"2823
+[s S123 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S123 . LATC0 LATC1 LATC2 LATC3 LATC4 LATC5 LATC6 LATC7 ]
+"2833
+[s S124 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S124 . LC0 LC1 LC2 LC3 LC4 LC5 LC6 LC7 ]
+"2822
+[u S122 `S123 1 `S124 1 ]
+[n S122 . . . ]
+"2844
+[v _LATCbits `VS122 ~T0 @X0 0 e@3979 ]
+[v F205 `(v ~T0 @X0 1 tf1`ul ]
+"20 C:\Program Files\Microchip\xc8\v3.10\pic\include/builtins.h
+[v __delay `JF205 ~T0 @X0 0 e ]
+[p i __delay ]
+"52 C:/Program Files/Microchip/MPLABX/v6.30/packs/Microchip/PIC18F-K_DFP/1.15.303/xc8\pic\include\proc/pic18f14k50.h
+[; <" UEP0 equ 0F53h ;# ">
+"160
+[; <" UEP1 equ 0F54h ;# ">
+"268
+[; <" UEP2 equ 0F55h ;# ">
+"376
+[; <" UEP3 equ 0F56h ;# ">
+"484
+[; <" UEP4 equ 0F57h ;# ">
+"592
+[; <" UEP5 equ 0F58h ;# ">
+"700
+[; <" UEP6 equ 0F59h ;# ">
+"808
+[; <" UEP7 equ 0F5Ah ;# ">
+"916
+[; <" UEIE equ 0F5Bh ;# ">
+"967
+[; <" UADDR equ 0F5Ch ;# ">
+"1031
+[; <" UFRML equ 0F5Dh ;# ">
+"1101
+[; <" UFRMH equ 0F5Eh ;# ">
+"1141
+[; <" UEIR equ 0F5Fh ;# ">
+"1192
+[; <" UIE equ 0F60h ;# ">
+"1248
+[; <" UCFG equ 0F61h ;# ">
+"1308
+[; <" UIR equ 0F62h ;# ">
+"1364
+[; <" USTAT equ 0F63h ;# ">
+"1415
+[; <" UCON equ 0F64h ;# ">
+"1466
+[; <" SRCON0 equ 0F68h ;# ">
+"1537
+[; <" SRCON1 equ 0F69h ;# ">
+"1599
+[; <" CM2CON0 equ 0F6Bh ;# ">
+"1669
+[; <" CM2CON1 equ 0F6Ch ;# ">
+"1731
+[; <" CM1CON0 equ 0F6Dh ;# ">
+"1801
+[; <" SSPMSK equ 0F6Fh ;# ">
+"1806
+[; <" SSPMASK equ 0F6Fh ;# ">
+"1939
+[; <" SLRCON equ 0F76h ;# ">
+"1971
+[; <" WPUA equ 0F77h ;# ">
+"2004
+[; <" WPUB equ 0F78h ;# ">
+"2043
+[; <" IOCA equ 0F79h ;# ">
+"2088
+[; <" IOCB equ 0F7Ah ;# ">
+"2127
+[; <" ANSEL equ 0F7Eh ;# ">
+"2172
+[; <" ANSELH equ 0F7Fh ;# ">
+"2210
+[; <" PORTA equ 0F80h ;# ">
+"2309
+[; <" PORTB equ 0F81h ;# ">
+"2417
+[; <" PORTC equ 0F82h ;# ">
+"2711
+[; <" LATA equ 0F89h ;# ">
+"2753
+[; <" LATB equ 0F8Ah ;# ">
+"2819
+[; <" LATC equ 0F8Bh ;# ">
+"2931
+[; <" TRISA equ 0F92h ;# ">
+"2936
+[; <" DDRA equ 0F92h ;# ">
+"3013
+[; <" TRISB equ 0F93h ;# ">
+"3018
+[; <" DDRB equ 0F93h ;# ">
+"3143
+[; <" TRISC equ 0F94h ;# ">
+"3148
+[; <" DDRC equ 0F94h ;# ">
+"3365
+[; <" OSCTUNE equ 0F9Bh ;# ">
+"3435
+[; <" PIE1 equ 0F9Dh ;# ">
+"3506
+[; <" PIR1 equ 0F9Eh ;# ">
+"3577
+[; <" IPR1 equ 0F9Fh ;# ">
+"3648
+[; <" PIE2 equ 0FA0h ;# ">
+"3714
+[; <" PIR2 equ 0FA1h ;# ">
+"3780
+[; <" IPR2 equ 0FA2h ;# ">
+"3846
+[; <" EECON1 equ 0FA6h ;# ">
+"3912
+[; <" EECON2 equ 0FA7h ;# ">
+"3919
+[; <" EEDATA equ 0FA8h ;# ">
+"3926
+[; <" EEADR equ 0FA9h ;# ">
+"3988
+[; <" RCSTA equ 0FABh ;# ">
+"3993
+[; <" RCSTA1 equ 0FABh ;# ">
+"4198
+[; <" TXSTA equ 0FACh ;# ">
+"4203
+[; <" TXSTA1 equ 0FACh ;# ">
+"4454
+[; <" TXREG equ 0FADh ;# ">
+"4459
+[; <" TXREG1 equ 0FADh ;# ">
+"4466
+[; <" RCREG equ 0FAEh ;# ">
+"4471
+[; <" RCREG1 equ 0FAEh ;# ">
+"4478
+[; <" SPBRG equ 0FAFh ;# ">
+"4483
+[; <" SPBRG1 equ 0FAFh ;# ">
+"4490
+[; <" SPBRGH equ 0FB0h ;# ">
+"4497
+[; <" T3CON equ 0FB1h ;# ">
+"4604
+[; <" TMR3 equ 0FB2h ;# ">
+"4611
+[; <" TMR3L equ 0FB2h ;# ">
+"4618
+[; <" TMR3H equ 0FB3h ;# ">
+"4625
+[; <" ECCP1AS equ 0FB6h ;# ">
+"4707
+[; <" PWM1CON equ 0FB7h ;# ">
+"4777
+[; <" BAUDCON equ 0FB8h ;# ">
+"4782
+[; <" BAUDCTL equ 0FB8h ;# ">
+"4943
+[; <" PSTRCON equ 0FB9h ;# ">
+"4987
+[; <" REFCON0 equ 0FBAh ;# ">
+"4992
+[; <" VREFCON0 equ 0FBAh ;# ">
+"5083
+[; <" REFCON1 equ 0FBBh ;# ">
+"5088
+[; <" VREFCON1 equ 0FBBh ;# ">
+"5219
+[; <" REFCON2 equ 0FBCh ;# ">
+"5224
+[; <" VREFCON2 equ 0FBCh ;# ">
+"5321
+[; <" CCP1CON equ 0FBDh ;# ">
+"5403
+[; <" CCPR1 equ 0FBEh ;# ">
+"5410
+[; <" CCPR1L equ 0FBEh ;# ">
+"5417
+[; <" CCPR1H equ 0FBFh ;# ">
+"5424
+[; <" ADCON2 equ 0FC0h ;# ">
+"5495
+[; <" ADCON1 equ 0FC1h ;# ">
+"5542
+[; <" ADCON0 equ 0FC2h ;# ">
+"5661
+[; <" ADRES equ 0FC3h ;# ">
+"5668
+[; <" ADRESL equ 0FC3h ;# ">
+"5675
+[; <" ADRESH equ 0FC4h ;# ">
+"5682
+[; <" SSPCON2 equ 0FC5h ;# ">
+"5744
+[; <" SSPCON1 equ 0FC6h ;# ">
+"5814
+[; <" SSPSTAT equ 0FC7h ;# ">
+"6035
+[; <" SSPADD equ 0FC8h ;# ">
+"6042
+[; <" SSPBUF equ 0FC9h ;# ">
+"6049
+[; <" T2CON equ 0FCAh ;# ">
+"6120
+[; <" PR2 equ 0FCBh ;# ">
+"6125
+[; <" MEMCON equ 0FCBh ;# ">
+"6230
+[; <" TMR2 equ 0FCCh ;# ">
+"6237
+[; <" T1CON equ 0FCDh ;# ">
+"6340
+[; <" TMR1 equ 0FCEh ;# ">
+"6347
+[; <" TMR1L equ 0FCEh ;# ">
+"6354
+[; <" TMR1H equ 0FCFh ;# ">
+"6361
+[; <" RCON equ 0FD0h ;# ">
+"6494
+[; <" WDTCON equ 0FD1h ;# ">
+"6522
+[; <" OSCCON2 equ 0FD2h ;# ">
+"6554
+[; <" OSCCON equ 0FD3h ;# ">
+"6633
+[; <" T0CON equ 0FD5h ;# ">
+"6703
+[; <" TMR0 equ 0FD6h ;# ">
+"6710
+[; <" TMR0L equ 0FD6h ;# ">
+"6717
+[; <" TMR0H equ 0FD7h ;# ">
+"6724
+[; <" STATUS equ 0FD8h ;# ">
+"6795
+[; <" FSR2 equ 0FD9h ;# ">
+"6802
+[; <" FSR2L equ 0FD9h ;# ">
+"6809
+[; <" FSR2H equ 0FDAh ;# ">
+"6816
+[; <" PLUSW2 equ 0FDBh ;# ">
+"6823
+[; <" PREINC2 equ 0FDCh ;# ">
+"6830
+[; <" POSTDEC2 equ 0FDDh ;# ">
+"6837
+[; <" POSTINC2 equ 0FDEh ;# ">
+"6844
+[; <" INDF2 equ 0FDFh ;# ">
+"6851
+[; <" BSR equ 0FE0h ;# ">
+"6858
+[; <" FSR1 equ 0FE1h ;# ">
+"6865
+[; <" FSR1L equ 0FE1h ;# ">
+"6872
+[; <" FSR1H equ 0FE2h ;# ">
+"6879
+[; <" PLUSW1 equ 0FE3h ;# ">
+"6886
+[; <" PREINC1 equ 0FE4h ;# ">
+"6893
+[; <" POSTDEC1 equ 0FE5h ;# ">
+"6900
+[; <" POSTINC1 equ 0FE6h ;# ">
+"6907
+[; <" INDF1 equ 0FE7h ;# ">
+"6914
+[; <" WREG equ 0FE8h ;# ">
+"6926
+[; <" FSR0 equ 0FE9h ;# ">
+"6933
+[; <" FSR0L equ 0FE9h ;# ">
+"6940
+[; <" FSR0H equ 0FEAh ;# ">
+"6947
+[; <" PLUSW0 equ 0FEBh ;# ">
+"6954
+[; <" PREINC0 equ 0FECh ;# ">
+"6961
+[; <" POSTDEC0 equ 0FEDh ;# ">
+"6968
+[; <" POSTINC0 equ 0FEEh ;# ">
+"6975
+[; <" INDF0 equ 0FEFh ;# ">
+"6982
+[; <" INTCON3 equ 0FF0h ;# ">
+"7074
+[; <" INTCON2 equ 0FF1h ;# ">
+"7144
+[; <" INTCON equ 0FF2h ;# ">
+"7261
+[; <" PROD equ 0FF3h ;# ">
+"7268
+[; <" PRODL equ 0FF3h ;# ">
+"7275
+[; <" PRODH equ 0FF4h ;# ">
+"7282
+[; <" TABLAT equ 0FF5h ;# ">
+"7291
+[; <" TBLPTR equ 0FF6h ;# ">
+"7298
+[; <" TBLPTRL equ 0FF6h ;# ">
+"7305
+[; <" TBLPTRH equ 0FF7h ;# ">
+"7312
+[; <" TBLPTRU equ 0FF8h ;# ">
+"7321
+[; <" PCLAT equ 0FF9h ;# ">
+"7328
+[; <" PC equ 0FF9h ;# ">
+"7335
+[; <" PCL equ 0FF9h ;# ">
+"7342
+[; <" PCLATH equ 0FFAh ;# ">
+"7349
+[; <" PCLATU equ 0FFBh ;# ">
+"7356
+[; <" STKPTR equ 0FFCh ;# ">
+"7430
+[; <" TOS equ 0FFDh ;# ">
+"7437
+[; <" TOSL equ 0FFDh ;# ">
+"7444
+[; <" TOSH equ 0FFEh ;# ">
+"7451
+[; <" TOSU equ 0FFFh ;# ">
+"6 target_firmware/config_bits.h
+[p x FOSC  =  IRC         ]
+"7
+[p x PLLEN  =  OFF        ]
+"8
+[p x PCLKEN  =  ON        ]
+"9
+[p x FCMEN  =  OFF        ]
+"10
+[p x IESO  =  OFF         ]
+"13
+[p x PWRTEN  =  ON        ]
+"14
+[p x BOREN  =  SBORDIS    ]
+"15
+[p x BORV  =  19          ]
+"18
+[p x WDTEN  =  OFF        ]
+"19
+[p x WDTPS  =  32768      ]
+"22
+[p x HFOFST  =  ON        ]
+"23
+[p x MCLRE  =  ON         ]
+"26
+[p x STVREN  =  ON        ]
+"27
+[p x LVP  =  OFF          ]
+"28
+[p x BBSIZ  =  OFF        ]
+"29
+[p x XINST  =  OFF        ]
+"32
+[p x CP0  =  OFF   CP1  =  OFF ]
+"34
+[p x CPB  =  OFF   CPD  =  OFF ]
+"36
+[p x WRT0  =  OFF   WRT1  =  OFF ]
+"38
+[p x WRTB  =  OFF   WRTC  =  OFF   WRTD  =  OFF ]
+"40
+[p x EBTR0  =  OFF   EBTR1  =  OFF ]
+"42
+[p x EBTRB  =  OFF ]
+[v $root$_main `(v ~T0 @X0 0 e ]
+"6 target_firmware/main.c
+[v _main `(v ~T0 @X0 1 ef ]
+{
+[e :U _main ]
+[f ]
+"8
+[e = . . _OSCCONbits 0 4 -> -> 6 `i `uc ]
+"11
+[e = _ANSEL -> -> 0 `i `uc ]
+"12
+[e = _ANSELH -> -> 0 `i `uc ]
+"15
+[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
+"17
+[e :U 356 ]
+{
+"18
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+"19
+[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 8000000 `l `d .4000.0 `ul ]
+"20
+[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
+"21
+[e ( __delay (1 -> * -> -> 500 `i `d / -> -> 8000000 `l `d .4000.0 `ul ]
+"22
+}
+[e :U 355 ]
+[e $U 356  ]
+[e :U 357 ]
+"23
+[e :UE 354 ]
+}
